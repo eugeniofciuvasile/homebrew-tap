@@ -1,26 +1,27 @@
 class SshXTerm < Formula
-  desc "TUI to handle multiple SSH connections simultaneously"
+  desc "Manage SSH sessions, SFTP transfers and tunnels in the terminal"
   homepage "https://github.com/eugeniofciuvasile/ssh-x-term"
-  version "2.1.4"
+  version "3.0.0"
   license "MIT"
 
+  base = "https://github.com/eugeniofciuvasile/ssh-x-term/releases/download"
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/eugeniofciuvasile/ssh-x-term/releases/download/v2.1.4/ssh-x-term-darwin-arm64"
-      sha256 "37aab53479036a54240ffc892401466455edbae442640659d26a6303d51a9a55"
+      url "#{base}/v3.0.0/ssh-x-term-darwin-arm64"
+      sha256 "a0b83a88ac190fb9ab8a6e81dcecb1cd5bd909dd2596b8608b8d108d3dc83927"
     else
-      url "https://github.com/eugeniofciuvasile/ssh-x-term/releases/download/v2.1.4/ssh-x-term-darwin-amd64"
-      sha256 "3d63357657f8f4d366d6f636aa7a2c667799d3a49a8c353851da85f425fe1316"
+      url "#{base}/v3.0.0/ssh-x-term-darwin-amd64"
+      sha256 "0a2ca265c10ca1d6117f661254ebbe36ca93b688af83f44972b932e479eb584f"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/eugeniofciuvasile/ssh-x-term/releases/download/v2.1.4/ssh-x-term-linux-arm64"
-      sha256 "c3848cc97bd8138c1f0c556651936bec1da0543e66e835d72c898a12e9219173"
+      url "#{base}/v3.0.0/ssh-x-term-linux-arm64"
+      sha256 "0187f04d9ffd1e159ab241d721fdf587024c76d45c04f9e324de128436f87d54"
     else
-      url "https://github.com/eugeniofciuvasile/ssh-x-term/releases/download/v2.1.4/ssh-x-term-linux-amd64"
-      sha256 "a18358d23842ef828cf6f9fa700aafc49cb557aac97d022c70f44cfe07ed320c"
+      url "#{base}/v3.0.0/ssh-x-term-linux-amd64"
+      sha256 "3b8a0c3fb1b74f9488558d7caf43ab8258678f0bcaa6bb07081bad6b98c182dc"
     end
   end
 
@@ -29,6 +30,6 @@ class SshXTerm < Formula
   end
 
   test do
-    system "#{bin}/sxt", "--version"
+    assert_match "ssh-x-term version v#{version}", shell_output("#{bin}/sxt --version")
   end
 end
