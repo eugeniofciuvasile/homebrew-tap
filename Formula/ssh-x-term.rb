@@ -1,27 +1,27 @@
 class SshXTerm < Formula
   desc "Manage SSH sessions, SFTP transfers and tunnels in the terminal"
   homepage "https://github.com/eugeniofciuvasile/ssh-x-term"
-  version "3.1.1"
+  version "3.2.0"
   license "MIT"
 
   base = "https://github.com/eugeniofciuvasile/ssh-x-term/releases/download"
   on_macos do
     if Hardware::CPU.arm?
-      url "#{base}/v3.1.1/ssh-x-term-darwin-arm64"
-      sha256 "6d026dca88ce8dcb4b45388f0b835638d6d808c517299133c82bebddee2c6cba"
+      url "#{base}/v3.2.0/ssh-x-term-darwin-arm64"
+      sha256 "907b0acf12d204d54ab562fadd875dd8fcd9ce10c853de481cb30653e87f8a28"
     else
-      url "#{base}/v3.1.1/ssh-x-term-darwin-amd64"
-      sha256 "6114630c263f68383fba63746cfddc2a5398f9517af27c1fc721e7d461fa5476"
+      url "#{base}/v3.2.0/ssh-x-term-darwin-amd64"
+      sha256 "59532079f089094823aa8627b2515c26d3610dbb806f63ff21d5fdb890787245"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "#{base}/v3.1.1/ssh-x-term-linux-arm64"
-      sha256 "a06be680a9de7cec2e45b4a4085206d1db4a43884b2b6e3412dd727bc3f8a6d4"
+      url "#{base}/v3.2.0/ssh-x-term-linux-arm64"
+      sha256 "9d2ddf87b79689931c6e3ce4a4e75e9b7f4ac041e7ab8f3a35e37b3873819a5e"
     else
-      url "#{base}/v3.1.1/ssh-x-term-linux-amd64"
-      sha256 "6ca128e3a124a663442103e2b97f71c0842aefe77f70dd30ed71e991f6e26c88"
+      url "#{base}/v3.2.0/ssh-x-term-linux-amd64"
+      sha256 "0103504e9820df77f5a0187dcb5dc561a369679738fb29b82ebda60d01c31b98"
     end
   end
 
